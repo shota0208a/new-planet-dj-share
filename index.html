@@ -65,7 +65,7 @@ footer{text-align:center;color:#65748b;font-size:11px;letter-spacing:1px;padding
 
 <div class="section">
 <h2>③ LINEで共有する内容</h2>
-<div id="preview">入力すると、ここにLINE共有用の文章が表示されます。</div>
+<div id="preview">入力内容が、LINEで読みやすい形式に整形されます。</div>
 <div class="actions">
 <button class="primary" id="lineBtn">LINEで共有する</button>
 <button class="secondary" id="copyBtn">文章をコピー</button>
@@ -103,17 +103,48 @@ function renderFields(){
 document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{
  kind=b.dataset.kind;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));renderFields();
 }));
+function cleanText(value){
+ return (value||"").replace(/\r\n/g,"\n").replace(/\r/g,"\n").trim();
+}
 function buildMessage(){
- const date=dateEl.value||"未入力";const reporter=document.getElementById("reporter").value.trim()||"未入力";const event=document.getElementById("event").value.trim();
- let lines=["【NEW PLANET｜DJ連絡・共有】","報告区分："+kind,"報告日："+date,"報告者："+reporter];if(event)lines.push("対象："+event);
- fieldSets[kind].forEach((f,i)=>{const el=document.getElementById("f"+i);const v=el?el.value.trim():"";if(v)lines.push("", "■ "+f[0],v)});
- lines.push("","以上、確認お願いします。");return lines.join("\n");
+ const date=cleanText(dateEl.value)||"未入力";
+ const reporter=cleanText(document.getElementById("reporter").value)||"未入力";
+ const event=cleanText(document.getElementById("event").value);
+ const labels={
+  "営業報告":"【当日の営業・イベント】",
+  "レジデント共有":"【レジデント間の共有】",
+  "取り組み進捗":"【取り組み・改善の進捗】",
+  "スケジュール":"【今後の予定・イベント】",
+  "ブッキング":"【ブッキング状況】",
+  "イベンター共有":"【イベンターとの情報共有】",
+  "個人相談":"【個人的な相談・要望】"
+ };
+ const lines=[
+  "🌐 NEW PLANET｜DJ連絡・共有",
+  "━━━━━━━━━━━━━━",
+  "■ 報告項目："+kind,
+  "■ 日付："+date,
+  "■ 報告者："+reporter
+ ];
+ if(event) lines.push("■ 対象："+event);
+ lines.push("",labels[kind]);
+ fieldSets[kind].forEach((f,i)=>{
+  const el=document.getElementById("f"+i);
+  const value=el?cleanText(el.value):"";
+  if(value) lines.push("・"+f[0]+"\n"+value);
+ });
+ lines.push("━━━━━━━━━━━━━━","確認・対応をお願いします。");
+ return lines.join("\n");
 }
 function updatePreview(){document.getElementById("preview").textContent=buildMessage()}
 document.querySelectorAll("input,textarea").forEach(el=>el.addEventListener("input",updatePreview));
 dateEl.addEventListener("change",updatePreview);
 document.getElementById("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(buildMessage());alert("共有文をコピーしました。LINEに貼り付けてください。")}catch(e){const t=document.createElement("textarea");t.value=buildMessage();document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();alert("共有文をコピーしました。LINEに貼り付けてください。")}});
-document.getElementById("lineBtn").addEventListener("click",()=>{const text=encodeURIComponent(buildMessage());location.href="https://line.me/R/msg/text/?"+text});
+document.getElementById("lineBtn").addEventListener("click",()=>{
+ const text=buildMessage();
+ const url="https://line.me/R/msg/text/?"+encodeURIComponent(text);
+ window.location.href=url;
+});
 renderFields();
 </script>
 </body>
