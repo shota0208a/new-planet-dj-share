@@ -1,30 +1,120 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>NEW PLANET DJ連絡・共有</title><style>
-:root{--bg:#0b1220;--p:#151f30;--p2:#1c2940;--t:#f4f7fb;--m:#9ba9bd;--a:#8be0cf;--l:#2b3a52}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#080e18 65%);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:24px 18px 18px;border-bottom:1px solid var(--l);background:#101827;position:sticky;top:0;z-index:2}.brand{font-size:11px;letter-spacing:3px;color:var(--a);font-weight:800}.title{font-size:23px;font-weight:800;margin:7px 0 4px}.sub,.note{font-size:11px;color:var(--m);line-height:1.6}main{max-width:720px;margin:auto;padding:18px 15px 45px}.st{font-size:15px;font-weight:800;margin:10px 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.card{background:var(--p);border:1px solid var(--l);border-radius:15px}.tile{padding:16px 13px;text-align:left;color:var(--t);min-height:108px}.tile span{font-size:11px;color:var(--a);font-weight:800}.tile strong{display:block;font-size:15px;margin:9px 0 5px}.tile small{font-size:11px;color:var(--m)}.card{padding:16px;margin:12px 0}.hidden{display:none!important}.back{background:none;border:0;color:var(--a);padding:8px 0;font-weight:700}label{display:block;font-size:12px;color:#c5d0df;margin:14px 0 7px;font-weight:700}input,select,textarea{width:100%;border:1px solid var(--l);border-radius:10px;background:#0e1726;color:var(--t);padding:12px;font:inherit;font-size:15px}textarea{min-height:125px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;padding:13px;font-weight:800;width:100%;margin-top:14px}.primary{background:var(--a);color:#09201c}.secondary{background:var(--p2);color:var(--t);border:1px solid var(--l)}.item{border-bottom:1px solid var(--l);padding:12px 0}.item p{font-size:12px;color:var(--m);white-space:pre-wrap}.calendar-head{display:flex;justify-content:space-between;align-items:center}.calendar-head button,.day{background:var(--p2);border:1px solid var(--l);color:var(--t);border-radius:8px;padding:8px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}.dayname,.day{text-align:center;font-size:11px}.day{min-height:38px}.day.has{border-color:var(--a)}.day.selected{background:var(--a);color:#09201c}.day.empty{visibility:hidden}footer{text-align:center;color:#718096;font-size:10px;padding:20px}@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
-</style></head><body><header><div class="brand">NEW PLANET</div><div class="title">DJ連絡・共有</div><div class="sub">現場とDJチームの報連相ツール</div></header><main>
-<section id="home"><div class="st">共有カテゴリー</div><div class="grid">
-<button class="tile" onclick="formOpen('当日の営業情報',['タイムテーブルの確認・共有','変更事項・注意事項','営業中の問題・共有事項'])"><span>01 / DAILY</span><strong>当日の営業情報</strong><small>T.T・変更・注意事項</small></button>
-<button class="tile" onclick="formOpen('DJ間の情報共有',['話し合った内容','決定事項','今後取り組むこと','取り組みの進捗'])"><span>02 / RESIDENT</span><strong>DJ間の情報共有</strong><small>話し合い・決定・進捗</small></button>
-<button class="tile" onclick="calendarOpen()"><span>03 / SCHEDULE</span><strong>スケジュール</strong><small>DJシフト・イベント・ブッキング</small></button>
-<button class="tile" onclick="formOpen('イベント関係者との共有',['ミーティング内容','イベント側からの要望・意見','決定事項','今後の対応・確認事項'])"><span>04 / EVENT</span><strong>イベント関係</strong><small>ミーティング・要望・決定事項</small></button>
-<button class="tile" onclick="formOpen('個人的な意見・相談',['要望','相談','改善提案','その他'])"><span>05 / PRIVATE</span><strong>個人的な意見・相談</strong><small>責任者に伝えたいこと</small></button>
-<button class="tile" onclick="historyOpen()"><span>LOG / HISTORY</span><strong>入力履歴</strong><small>この端末に保存した報告</small></button></div><p class="note">入力内容はこの端末内に保存できます。共有ボタンからLINEへ送信してください。</p></section>
-<section id="form" class="hidden"><button class="back" onclick="home()">← トップへ戻る</button><div class="st" id="formTitle"></div><div class="card"><label>報告項目</label><select id="kind"></select><div class="row"><div><label>日付</label><input id="date" type="date"></div><div><label>報告者</label><input id="reporter" placeholder="名前"></div></div><label>タイトル（任意）</label><input id="subject" placeholder="例：12/24 クリスマスイベント"><label>詳細内容</label><textarea id="detail" placeholder="共有したい内容を入力してください"></textarea><button class="btn primary" onclick="shareReport()">LINEで共有する</button><button class="btn secondary" onclick="saveReport()">この端末に保存</button><p class="note">LINEを開いたら、送信先グループを選び、内容を確認して送信してください。</p></div></section>
-<section id="calendar" class="hidden"><button class="back" onclick="home()">← トップへ戻る</button><div class="st">スケジュールカレンダー</div><div class="card"><div class="calendar-head"><button onclick="shiftMonth(-1)">‹</button><b id="monthLabel"></b><button onclick="shiftMonth(1)">›</button></div><div class="days" id="days"></div><label>予定を追加</label><input id="evDate" type="date"><input id="evTitle" placeholder="予定名（例：クリスマスイベント）" style="margin-top:8px"><input id="evMemo" placeholder="詳細・出演者など（任意）" style="margin-top:8px"><button class="btn primary" onclick="addEvent()">予定を保存</button><div class="st" style="margin-top:20px">登録済みの予定</div><div id="eventList"></div><p class="note">予定はこの端末のブラウザ内に保存されます。スタッフとの共有はLINEで行ってください。</p></div></section>
-<section id="history" class="hidden"><button class="back" onclick="home()">← トップへ戻る</button><div class="st">入力履歴（この端末）</div><div class="card" id="historyList"></div></section><footer>NEW PLANET · DJ COMMUNICATION</footer></main>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>NEW PLANET DJ連絡・共有</title>
+<style>
+:root{--bg:#0b1220;--panel:#151f32;--panel2:#101a2b;--line:#2b3954;--text:#f4f7fb;--muted:#9aa8bd;--mint:#8de4d2;--blue:#8fb7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101a2b,#080e19);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+header{padding:30px 20px 24px;border-bottom:1px solid var(--line);background:#101827}
+.brand{font-size:12px;letter-spacing:5px;color:var(--mint);font-weight:800}
+h1{font-size:29px;margin:12px 0 5px}.sub{color:var(--muted);font-size:14px}
+main{max-width:760px;margin:auto;padding:22px 16px 50px}
+.notice{background:#102b32;border:1px solid #245b5a;color:#c8f5eb;border-radius:14px;padding:13px 15px;font-size:13px;line-height:1.7;margin-bottom:20px}
+label{display:block;font-size:13px;color:#c5d0df;font-weight:700;margin:16px 0 7px}
+input,textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font-size:16px;outline:none}
+textarea{min-height:95px;resize:vertical;line-height:1.6}input:focus,textarea:focus,select:focus{border-color:var(--mint)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.category{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 12px;color:var(--text);font-size:14px;font-weight:700;text-align:left;min-height:70px}
+.category.active{border:2px solid var(--mint);background:#17313a;color:#cffff5}
+.section{background:rgba(21,31,50,.82);border:1px solid var(--line);border-radius:18px;padding:17px;margin-top:18px}
+h2{font-size:17px;margin:0 0 12px}
+.hidden{display:none!important}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+button.primary,button.secondary{border:0;border-radius:13px;padding:15px 12px;font-size:15px;font-weight:800}
+.primary{background:var(--mint);color:#09201e}.secondary{background:#26354d;color:#fff;border:1px solid #40516e!important}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#080f1c;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:130px;color:#e6edf7;font-size:14px;line-height:1.7}
+.small{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
+footer{text-align:center;color:#65748b;font-size:11px;letter-spacing:1px;padding:25px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.category{font-size:13px;padding:13px 10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NEW PLANET</div><h1>DJ連絡・共有</h1><div class="sub">現場とDJチームの報連相ツール</div></header>
+<main>
+<div class="notice">このページは入力内容を端末間で保存・同期しません。報告内容は、確認してからLINEで共有してください。</div>
+
+<div class="section">
+<h2>① 報告する内容を選択</h2>
+<div class="grid" id="categories">
+<button class="category active" data-kind="営業報告">当日の営業・イベント</button>
+<button class="category" data-kind="レジデント共有">レジデント間の共有</button>
+<button class="category" data-kind="取り組み進捗">取り組み・改善の進捗</button>
+<button class="category" data-kind="スケジュール">今後の予定・イベント</button>
+<button class="category" data-kind="ブッキング">ブッキング状況</button>
+<button class="category" data-kind="イベンター共有">イベンターとの共有</button>
+<button class="category" data-kind="個人相談">個人的な相談・要望</button>
+</div>
+</div>
+
+<div class="section">
+<h2>② 基本情報</h2>
+<div class="grid">
+<div><label for="reportDate">報告日</label><input id="reportDate" type="date"></div>
+<div><label for="reporter">報告者</label><input id="reporter" placeholder="名前"></div>
+</div>
+<label for="event">イベント名・対象（任意）</label><input id="event" placeholder="例：通常営業 / Christmas Party">
+</div>
+
+<div class="section" id="fields">
+<h2 id="formTitle">③ 当日の営業・イベント</h2>
+<div id="dynamicFields"></div>
+</div>
+
+<div class="section">
+<h2>③ LINEで共有する内容</h2>
+<div id="preview">入力すると、ここにLINE共有用の文章が表示されます。</div>
+<div class="actions">
+<button class="primary" id="lineBtn">LINEで共有する</button>
+<button class="secondary" id="copyBtn">文章をコピー</button>
+</div>
+<div class="small">LINEが開かない場合は「文章をコピー」を押して、LINEのトークに貼り付けてください。送信先を選んで送信するまでは共有されません。</div>
+</div>
+</main>
+<footer>NEW PLANET · DJ COMMUNICATION</footer>
 <script>
-const $=x=>document.getElementById(x),load=k=>JSON.parse(localStorage.getItem(k)||'[]'),store=(k,v)=>localStorage.setItem(k,JSON.stringify(v));let cat='',yr=new Date().getFullYear(),mo=new Date().getMonth();
-function hide(){['home','form','calendar','history'].forEach(x=>$(x).classList.add('hidden'))}function home(){hide();$('home').classList.remove('hidden')}
-function formOpen(c,opts){cat=c;hide();$('form').classList.remove('hidden');$('formTitle').textContent=c;$('kind').innerHTML=opts.map(x=>`<option>${x}</option>`).join('');$('date').value=new Date().toISOString().slice(0,10);$('reporter').value='';$('subject').value='';$('detail').value=''}
-function msg(){return `【NEW PLANET｜${cat}】\\n項目：${$('kind').value}\\n日付：${$('date').value}\\n報告者：${$('reporter').value||'未入力'}\\nタイトル：${$('subject').value||'なし'}\\n\\n内容：\\n${$('detail').value||'（詳細なし）'}`}
-function record(){return {cat,kind:$('kind').value,date:$('date').value,reporter:$('reporter').value,subject:$('subject').value,detail:$('detail').value}}
-function shareReport(){if(!$('detail').value.trim()&&!$('subject').value.trim())return alert('内容を入力してください');let h=load('reports');h.unshift(record());store('reports',h);location.href='https://line.me/R/msg/text/?'+encodeURIComponent(msg())}
-function saveReport(){if(!$('detail').value.trim()&&!$('subject').value.trim())return alert('内容を入力してください');let h=load('reports');h.unshift(record());store('reports',h);alert('この端末に保存しました')}
-function historyOpen(){hide();$('history').classList.remove('hidden');let h=load('reports');$('historyList').innerHTML=h.length?h.map(x=>`<div class="item"><b>${esc(x.cat)}｜${esc(x.kind)}</b><p>${esc(x.date)}｜${esc(x.reporter)}\\n${esc(x.subject)}\\n${esc(x.detail)}</p></div>`).join(''):'<p class="note">履歴はありません。</p>'}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function calendarOpen(){hide();$('calendar').classList.remove('hidden');$('evDate').value=new Date().toISOString().slice(0,10);draw()}
-function shiftMonth(n){mo+=n;if(mo<0){mo=11;yr--}if(mo>11){mo=0;yr++}draw()}
-function draw(){let ev=load('events'),first=new Date(yr,mo,1).getDay(),last=new Date(yr,mo+1,0).getDate();$('monthLabel').textContent=`${yr}年 ${mo+1}月`;let s=['日','月','火','水','木','金','土'].map(x=>`<div class="dayname">${x}</div>`).join('');for(let i=0;i<first;i++)s+='<div class="day empty"></div>';for(let d=1;d<=last;d++){let ds=`${yr}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;s+=`<button class="day ${ev.some(x=>x.date===ds)?'has':''}" onclick="$('evDate').value='${ds}'">${d}</button>`}$('days').innerHTML=s;$('eventList').innerHTML=ev.length?ev.map((x,i)=>`<div class="item"><b>${esc(x.date)}｜${esc(x.title)}</b><p>${esc(x.memo)}</p><button class="back" onclick="shareEvent(${i})">LINEで共有</button> <button class="back" onclick="delEvent(${i})">削除</button></div>`).join(''):'<p class="note">予定はありません。</p>'}
-function addEvent(){let date=$('evDate').value,title=$('evTitle').value.trim();if(!date||!title)return alert('日付と予定名を入力してください');let e=load('events');e.push({date,title,memo:$('evMemo').value});e.sort((a,b)=>a.date.localeCompare(b.date));store('events',e);$('evTitle').value='';$('evMemo').value='';draw()}
-function shareEvent(i){let x=load('events')[i];location.href='https://line.me/R/msg/text/?'+encodeURIComponent(`【NEW PLANET｜スケジュール】\\n日付：${x.date}\\n予定：${x.title}\\n詳細：${x.memo||'なし'}`)}
-function delEvent(i){if(confirm('この予定を削除しますか？')){let e=load('events');e.splice(i,1);store('events',e);draw()}}home();
-</script></body></html>
+const fieldSets={
+"営業報告":[["タイムテーブルの確認・共有","textarea","例：出演順、開始・終了時間、変更点など"],["当日の変更事項・注意事項","textarea","変更内容や注意点を記入"],["営業中の問題・共有事項","textarea","発生したこと、対応状況など"]],
+"レジデント共有":[["話し合った内容","textarea","レジデント同士で話した内容"],["決定したこと","textarea","決定事項を具体的に"],["責任者への確認・相談","textarea","確認したいこと、相談したいこと"]],
+"取り組み進捗":[["取り組み・改善テーマ","text","例：平日の集客改善"],["現在の進捗・実施内容","textarea","実際に行ったこと、進み具合"],["課題・次に行うこと","textarea","課題や次のアクション"]],
+"スケジュール":[["予定日","date",""],["予定・イベント名","text","例：Christmas Party / New Year Party / 周年"],["時間・出演者・担当","textarea","時間、DJシフト、出演者など"],["確定状況・備考","textarea","確定 / 調整中 / 未確定、注意事項など"]],
+"ブッキング":[["DJ・出演候補","text","名前・アーティスト名"],["交渉状況","select","未連絡,連絡済み,返答待ち,条件調整中,出演確定,見送り"],["条件・出演予定日","textarea","出演日、出演条件、ギャラなど"],["次の対応・担当者","textarea","次に誰が何をするか"]],
+"イベンター共有":[["イベンター・イベント名","text","主催者名・イベント名"],["要望・意見・依頼内容","textarea","先方から言われたこと、希望など"],["ミーティング内容","textarea","話し合った内容・決定事項"],["店舗側の対応・確認事項","textarea","対応すること、責任者への確認"]],
+"個人相談":[["相談・要望の内容","textarea","相談したいこと、希望すること"],["理由・背景","textarea","必要に応じて記入"],["希望する対応・確認したいこと","textarea","どうしたいか、誰に確認したいか"]]
+};
+let kind="営業報告";
+const dateEl=document.getElementById("reportDate");
+dateEl.value=new Date().toLocaleDateString("sv-SE");
+function renderFields(){
+ document.getElementById("formTitle").textContent="③ "+({営業報告:"当日の営業・イベント",レジデント共有:"レジデント間の情報共有",取り組み進捗:"取り組み・改善の進捗",スケジュール:"今後の予定・イベント",ブッキング:"ブッキング状況",イベンター共有:"イベンターとの情報共有",個人相談:"個人的な相談・要望"}[kind]);
+ const host=document.getElementById("dynamicFields");host.innerHTML="";
+ fieldSets[kind].forEach((f,i)=>{
+  const id="f"+i;const wrap=document.createElement("div");const label=document.createElement("label");label.htmlFor=id;label.textContent=f[0];wrap.appendChild(label);
+  let el;
+  if(f[1]==="textarea"){el=document.createElement("textarea");el.placeholder=f[2]}
+  else if(f[1]==="select"){el=document.createElement("select");f[2].split(",").forEach(v=>{let o=document.createElement("option");o.textContent=v;el.appendChild(o)})}
+  else{el=document.createElement("input");el.type=f[1];if(f[1]!=="date")el.placeholder=f[2]}
+  el.id=id;el.addEventListener("input",updatePreview);el.addEventListener("change",updatePreview);wrap.appendChild(el);host.appendChild(wrap);
+ });
+ updatePreview();
+}
+document.querySelectorAll(".category").forEach(b=>b.addEventListener("click",()=>{
+ kind=b.dataset.kind;document.querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));renderFields();
+}));
+function buildMessage(){
+ const date=dateEl.value||"未入力";const reporter=document.getElementById("reporter").value.trim()||"未入力";const event=document.getElementById("event").value.trim();
+ let lines=["【NEW PLANET｜DJ連絡・共有】","報告区分："+kind,"報告日："+date,"報告者："+reporter];if(event)lines.push("対象："+event);
+ fieldSets[kind].forEach((f,i)=>{const el=document.getElementById("f"+i);const v=el?el.value.trim():"";if(v)lines.push("", "■ "+f[0],v)});
+ lines.push("","以上、確認お願いします。");return lines.join("\n");
+}
+function updatePreview(){document.getElementById("preview").textContent=buildMessage()}
+document.querySelectorAll("input,textarea").forEach(el=>el.addEventListener("input",updatePreview));
+dateEl.addEventListener("change",updatePreview);
+document.getElementById("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(buildMessage());alert("共有文をコピーしました。LINEに貼り付けてください。")}catch(e){const t=document.createElement("textarea");t.value=buildMessage();document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();alert("共有文をコピーしました。LINEに貼り付けてください。")}});
+document.getElementById("lineBtn").addEventListener("click",()=>{const text=encodeURIComponent(buildMessage());location.href="https://line.me/R/msg/text/?"+text});
+renderFields();
+</script>
+</body>
+</html>
